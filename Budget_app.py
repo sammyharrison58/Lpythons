@@ -40,7 +40,6 @@ class Category:
 
 
 def create_spend_chart(categories):
-    # Calculate total spent and spent per category
     spent = []
     total_spent = 0
 
@@ -52,13 +51,11 @@ def create_spend_chart(categories):
         spent.append(category_spent)
         total_spent += category_spent
 
-    # Calculate percentages (rounded down to nearest 10)
     percentages = []
     for amount in spent:
         percentage = (amount / total_spent) * 100
         percentages.append(int(percentage // 10) * 10)
 
-    # Build the chart
     chart = "Percentage spent by category\n"
 
     for i in range(100, -1, -10):
@@ -70,10 +67,8 @@ def create_spend_chart(categories):
                 chart += "   "
         chart += " \n"
 
-    # Dashed line
     chart += "    " + "-" * (3 * len(categories) + 1) + "\n"
 
-    # Category names (vertical)
     max_length = max(len(category.name) for category in categories)
     for i in range(max_length):
         chart += "    "

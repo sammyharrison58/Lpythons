@@ -1,18 +1,13 @@
-# User Configuration Manager
-
-# Test dictionary
 test_settings = {
     'theme': 'light',
     'notifications': 'enabled',
     'volume': 'high'
 }
 
-# List of available settings (used in some steps)
 setting_list = ('theme', 'notifications', 'volume')
 
 
 def add_setting(settings, new_setting):
-    """Add a new setting if it doesn't exist."""
     key = str(new_setting[0]).lower()
     value = str(new_setting[1]).lower()
 
@@ -24,7 +19,6 @@ def add_setting(settings, new_setting):
 
 
 def update_setting(settings, new_setting):
-    """Update an existing setting."""
     key = str(new_setting[0]).lower()
     value = str(new_setting[1]).lower()
 
@@ -36,7 +30,6 @@ def update_setting(settings, new_setting):
 
 
 def delete_setting(settings, setting_key):
-    """Delete a setting if it exists."""
     key = str(setting_key).lower()
 
     if key in settings:
@@ -47,7 +40,6 @@ def delete_setting(settings, setting_key):
 
 
 def view_settings(settings):
-    """Return formatted view of all settings."""
     if not settings:
         return "No settings available."
 
